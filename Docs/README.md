@@ -275,4 +275,4 @@ LICENSE.txt                                       GNU GPL 3.0
 
 ## License
 
-Unraveling Magic is free software under the **GNU General Public License 3.0** (`LICENSE.txt`). The complete source code (Papyrus scripts, the ActionScript menu, the C++ SKSE plugin and the build tools) is in the GitHub repository, under the same license.
+Unraveling Magic is free software under the **GNU General Public License 3.0** (`LICENSE.txt`). The complete source code (Papyrus scripts, the ActionScript menu, the C++ SKSE plugin and the build tools) is on GitHub, under the same license: https://github.com/magnusgabriel13/UnravelingMagic
