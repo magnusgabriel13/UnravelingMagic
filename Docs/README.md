@@ -1,4 +1,4 @@
-# Unraveling Magic 0.1.0
+# Unraveling Magic 0.1.3
 
 A magical research mod for Skyrim Special Edition / Anniversary Edition. It adds its own menu with four tabs:
 
@@ -251,7 +251,22 @@ File: `SKSE\Plugins\StorageUtilData\UnravelingMagic\Config.json`. In MO2, right-
 
 ---
 
-## 10. Known issues (0.1.0)
+## 10. Changes
+
+**0.1.3**
+- MCM page (needs SkyUI): change the key that opens the menu.
+- The source code moved to GitHub: https://github.com/magnusgabriel13/UnravelingMagic
+
+**0.1.2**
+- Fixed the container list from 0.1.1: the books did not reach any chest.
+- The mod is now under the GNU GPL 3.0 (`LICENSE.txt`).
+
+**0.1.1**
+- The plugin no longer overrides chests, barrels and sacks. The books are added by the SKSE plugin when the game starts, so loot from other mods (USSEP, Spell Research, Snow Elven Arsenal...) is kept and load order does not matter.
+
+---
+
+## 11. Known issues (0.1.3)
 
 - Outside the College and the merchants, the Research Journal and the Alembic do not appear in loot.
 - The menu only opens with the hotkey.
