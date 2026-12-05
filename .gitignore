@@ -1,0 +1,14 @@
+# binarios gerados (vao no zip do release, nao no repositorio)
+/Release/
+/Backup/
+/Scripts/*.pex
+/Interface/*.swf
+/SKSE/Plugins/*.dll
+/SKSE/Plugins/*.pdb
+*.esp.bak
+# build
+/Source/Plugin/build/
+/Source/Plugin/out/
+/Source/Plugin/vcpkg_installed/
+.vs/
+*.user

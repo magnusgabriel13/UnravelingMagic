@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fomod>
+	<Name>Unraveling Magic</Name>
+	<Version>0.1.0</Version>
+	<Description>Magical research system: study artifacts, scrolls, spells, ingredients and soul gems to gain knowledge, learn new spells and enchantments, and unlock passive perks. Requires SKSE64, Address Library for SKSE Plugins and PapyrusUtil SE.</Description>
+	<Groups>
+		<element>Magic - Gameplay</element>
+	</Groups>
+</fomod>

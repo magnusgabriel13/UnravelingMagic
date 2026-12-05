@@ -1,0 +1,41 @@
+{
+  "int": {
+    "hotkey": 37,
+    "modEvents": 0,
+    "debugLog": 1,
+    "ingredientsListMode": 1,
+    "mysteryExchangeCost": 4,
+    "lootCrypticBoss": 10,
+    "lootBurnedBoss": 20,
+    "lootCrypticChest": 2,
+    "lootBurnedChest": 6,
+    "lootBurnedBarrel": 2
+  },
+  "float": {
+    "extractBase": 40.0,
+    "extractSkillMult": 0.5,
+    "extractMin": 40.0,
+    "extractMax": 90.0,
+    "xpGoldMult": 0.5,
+    "knowledgePerTag": 15.0,
+    "knowledgeMax": 100.0,
+    "combustionSwapDelay": 15.0
+  },
+  "string": {
+    "debugKnowledge": ""
+  },
+  "stringList": {
+    "essences": [
+      "Frost|FROST,DESTRUCTION|",
+      "Fire|FIRE,DESTRUCTION|",
+      "Lightning|LIGHTNING,DESTRUCTION|",
+      "Life|RESTORATION,SELF|",
+      "Death|CONJURATION,RESTORATION|",
+      "Mind|ALTERATION,ILLUSION|",
+      "Balance|ALTERATION,RESTORATION|",
+      "Energy|CONJURATION,DESTRUCTION|",
+      "Time|ALTERATION,ILLUSION|",
+      "Dimension|DESTRUCTION,CONJURATION|"
+    ]
+  }
+}

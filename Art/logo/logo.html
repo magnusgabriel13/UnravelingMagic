@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Unraveling Magic Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0B0D0F; }
+  body.clear { background: transparent; }
+  body.clear #bg { display: none; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<!-- logo.html            fundo escuro
+     logo.html?clear      fundo transparente
+     Ícones: os mesmos de Source/Interface/UMDraw.as (glyph), nas cores de UMMenu.as (essColor). -->
+<svg id="logo" xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+  <defs>
+    <!-- ===== ícones das essências (caixa 40x40, traço 2, igual ao jogo) ===== -->
+    <symbol id="g-frost" viewBox="0 0 40 40"><path d="M20 4V36M6 12L34 28M6 28L34 12M15 6L20 10L25 6M15 34L20 30L25 34"/></symbol>
+    <symbol id="g-fire" viewBox="0 0 40 40"><path d="M20 4Q30 12 30 23Q30 33 20 33Q10 33 10 23Q10 17 15 13Q15 19 19 19Q16 11 20 4Z"/></symbol>
+    <symbol id="g-lightning" viewBox="0 0 40 40"><path d="M23 3L9 23H19L16 37L32 15H22Z"/></symbol>
+    <symbol id="g-life" viewBox="0 0 40 40"><path d="M20 34Q3 22 6 12Q9 6 14 6.5Q18 7 20 11Q22 7 26 6.5Q31 6 34 12Q37 22 20 34Z"/></symbol>
+    <symbol id="g-death" viewBox="0 0 40 40"><path d="M20 4Q6 4 6 17.5Q6 24 11.5 27.4L11.5 33L13 34.5L27 34.5L28.5 33L28.5 27.4Q34 24 34 17.5Q34 4 20 4ZM20 23.5L17.8 27.1H22.2ZM16.5 30.5V34.5M20 30.5V34.5M23.5 30.5V34.5"/><circle cx="14" cy="18.5" r="3.5"/><circle cx="26" cy="18.5" r="3.5"/></symbol>
+    <symbol id="g-mind" viewBox="0 0 40 40"><path d="M3 20Q11.5 8 20 8Q28.5 8 37 20Q28.5 32 20 32Q11.5 32 3 20Z"/><circle cx="20" cy="20" r="5" class="fill"/></symbol>
+    <symbol id="g-balance" viewBox="0 0 40 40"><path d="M20 6V34M8 12H32M12 34H28M8 12L3 22H13ZM32 12L27 22H37Z"/></symbol>
+    <symbol id="g-energy" viewBox="0 0 40 40"><path d="M20 3L23 15L35 10L26.5 20L35 30L23 25L20 37L17 25L5 30L13.5 20L5 10L17 15Z"/></symbol>
+    <symbol id="g-time" viewBox="0 0 40 40"><path d="M10 4H30M10 36H30M12 4Q12 10.5 20 13.5Q28 16.5 28 20Q28 23.5 20 26.5Q12 29.5 12 36M28 4Q28 10.5 20 13.5Q12 16.5 12 20Q12 23.5 20 26.5Q28 29.5 28 36"/></symbol>
+    <symbol id="g-dimension" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="16" ry="6"/><circle cx="20" cy="20" r="3" class="fill"/></symbol>
+    <symbol id="g-mystery" viewBox="0 0 40 40"><path d="M20 3L36 20L20 37L4 20ZM15 16Q15 11 20 11Q25 11 25 16Q25 19 22 20.5Q20 21.5 20 24"/><circle cx="20" cy="29" r="1.6" class="fill"/></symbol>
+
+    <!-- ===== cores do letreiro: fogo → ouro → raio → gelo → plano ===== -->
+    <linearGradient id="titleFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"    stop-color="#2F8CFF"/>
+      <stop offset="0.12" stop-color="#3FC8FF"/>
+      <stop offset="0.32" stop-color="#3FE68A"/>
+      <stop offset="0.56" stop-color="#A060FF"/>
+      <stop offset="0.70" stop-color="#C77CFF"/>
+      <stop offset="0.88" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFC21F"/>
+    </linearGradient>
+    <!-- brilho de cima para baixo por cima do degradê -->
+    <linearGradient id="titleShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0.10"/>
+      <stop offset="1"    stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1C8"/>
+      <stop offset="0.4" stop-color="#E8C86A"/>
+      <stop offset="0.75" stop-color="#B48A2E"/>
+      <stop offset="1" stop-color="#7A5A1A"/>
+    </linearGradient>
+    <linearGradient id="barFade" x1="90" y1="0" x2="1510" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#E8C86A" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#E8C86A" stop-opacity="0.9"/>
+      <stop offset="0.5"  stop-color="#FFF1C8" stop-opacity="1"/>
+      <stop offset="0.78" stop-color="#E8C86A" stop-opacity="0.9"/>
+      <stop offset="1"    stop-color="#E8C86A" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="neb1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2F8CFF" stop-opacity="0.28"/><stop offset="1" stop-color="#2F8CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8F6BFF" stop-opacity="0.30"/><stop offset="1" stop-color="#8F6BFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC83B" stop-opacity="0.20"/><stop offset="1" stop-color="#FFC83B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="plaqueFill" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#1B1F26"/><stop offset="1" stop-color="#0D0F13"/></radialGradient>
+
+    <filter id="titleGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b1"/>
+      <feFlood flood-color="#B070FF" flood-opacity="0.45"/><feComposite in2="b1" operator="in" result="g1"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b2"/>
+      <feFlood flood-color="#FFE7B0" flood-opacity="0.45"/><feComposite in2="b2" operator="in" result="g2"/>
+      <feOffset in="SourceAlpha" dy="6" result="o"/><feGaussianBlur in="o" stdDeviation="3" result="sh"/>
+      <feFlood flood-color="#000"/><feComposite in2="sh" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="g1"/><feMergeNode in="shadow"/><feMergeNode in="g2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="iconGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+
+  <style>
+    symbol path, symbol circle, symbol ellipse { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    symbol .fill { fill: currentColor; stroke: none; }
+    .t1 { font-family: 'Cinzel Decorative', 'Cinzel', serif; font-weight: 900; font-size: 128px; letter-spacing: 14px; }
+    .t2 { font-family: 'Cinzel Decorative', 'Cinzel', serif; font-weight: 900; font-size: 210px; letter-spacing: 26px; }
+  </style>
+
+  <!-- ===== fundo ===== -->
+  <g id="bg">
+    <rect id="bgRect" width="1600" height="640" fill="#0B0D0F"/>
+    <ellipse cx="380"  cy="250" rx="420" ry="230" fill="url(#neb1)"/>
+    <ellipse cx="820"  cy="300" rx="480" ry="250" fill="url(#neb2)"/>
+    <ellipse cx="1260" cy="240" rx="420" ry="230" fill="url(#neb3)"/>
+    <g id="stars" fill="#FFF6DD"></g>
+  </g>
+
+  <!-- ===== letreiro ===== -->
+  <g filter="url(#titleGlow)" text-anchor="middle">
+    <text class="t1" x="807" y="168" fill="url(#titleFill)" stroke="#2A1A0A" stroke-width="2.5" paint-order="stroke">UNRAVELING</text>
+    <text class="t2" x="813" y="380" fill="url(#titleFill)" stroke="#2A1A0A" stroke-width="3" paint-order="stroke">MAGIC</text>
+  </g>
+  <g text-anchor="middle" opacity="0.55" style="mix-blend-mode:soft-light">
+    <text class="t1" x="807" y="168" fill="url(#titleShine)">UNRAVELING</text>
+    <text class="t2" x="813" y="380" fill="url(#titleShine)">MAGIC</text>
+  </g>
+  <!-- filete dourado fino em volta das letras -->
+  <g text-anchor="middle" fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.85">
+    <text class="t1" x="807" y="168">UNRAVELING</text>
+    <text class="t2" x="813" y="380">MAGIC</text>
+  </g>
+
+  <!-- ===== barra com os ícones ===== -->
+  <g id="bar">
+    <rect x="90" y="486" width="1420" height="3" fill="url(#barFade)"/>
+    <rect x="160" y="496" width="1280" height="1" fill="url(#barFade)" opacity="0.5"/>
+    <rect x="160" y="478" width="1280" height="1" fill="url(#barFade)" opacity="0.5"/>
+    <!-- pontas -->
+    <path d="M150 487.5L166 481L182 487.5L166 494Z" fill="url(#gold)" opacity="0.8"/>
+    <path d="M1418 487.5L1434 481L1450 487.5L1434 494Z" fill="url(#gold)" opacity="0.8"/>
+    <!-- placa central -->
+    <path id="plaque" d="M330 452H1270L1300 487.5L1270 523H330L300 487.5Z" fill="url(#plaqueFill)" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M338 459H1262L1286 487.5L1262 516H338L314 487.5Z" fill="none" stroke="#E8C86A" stroke-opacity="0.35" stroke-width="1"/>
+    <g id="icons"></g>
+  </g>
+</svg>
+
+<script>
+  if (location.search.indexOf('clear') >= 0) document.body.className = 'clear';
+  // ?banner -> 1300x372 (mesmo desenho, enquadrado mais perto; o fundo se estende para os lados)
+  var VB = { x: 0, y: 0, w: 1600, h: 640 };
+  if (location.search.indexOf('banner') >= 0) {
+    var W = 1300, H = 372, yTop = 8, yBottom = 566;
+    VB.h = yBottom - yTop; VB.w = VB.h * W / H; VB.x = 800 - VB.w / 2; VB.y = yTop;
+    var svg = document.getElementById('logo');
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', VB.x + ' ' + VB.y + ' ' + VB.w + ' ' + VB.h);
+    var r = document.getElementById('bgRect');
+    r.setAttribute('x', VB.x); r.setAttribute('y', VB.y); r.setAttribute('width', VB.w); r.setAttribute('height', VB.h);
+  }
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  // ícones: 5 essências | Mystery no centro | 5 essências
+  var ess = [
+    ['frost', '#A9D6FF'], ['fire', '#FF9A5C'], ['lightning', '#C3B3FF'], ['life', '#E8565A'], ['death', '#B9A0A8'],
+    ['mystery', '#FFF1C8'],
+    ['mind', '#E0A6FF'], ['balance', '#EADCB0'], ['energy', '#FFD95A'], ['time', '#86E3D4'], ['dimension', '#5FD98A']
+  ];
+  var icons = document.getElementById('icons');
+  var cx = 800, step = 82;
+  ess.forEach(function (e, i) {
+    var x = cx + (i - 5) * step, y = 487.5;
+    var center = i === 5;
+    var size = center ? 66 : 50;
+    if (center) {
+      // medalhão do Mystery
+      el('path', { d: 'M' + x + ' ' + (y - 50) + 'L' + (x + 50) + ' ' + y + 'L' + x + ' ' + (y + 50) + 'L' + (x - 50) + ' ' + y + 'Z',
+        fill: '#101318', stroke: 'url(#gold)', 'stroke-width': 3 }, icons);
+    } else {
+      el('circle', { cx: x, cy: y, r: 27, fill: e[1], 'fill-opacity': 0.07, stroke: e[1], 'stroke-opacity': 0.25, 'stroke-width': 1 }, icons);
+    }
+    var u = el('use', { href: '#g-' + e[0], x: x - size / 2, y: y - size / 2, width: size, height: size, filter: 'url(#iconGlow)' }, icons);
+    u.style.color = e[1];
+    // separadores em losango
+    if (i < ess.length - 1 && i !== 4 && i !== 5) {
+      var sx = x + step / 2;
+      el('path', { d: 'M' + sx + ' ' + (y - 4) + 'L' + (sx + 4) + ' ' + y + 'L' + sx + ' ' + (y + 4) + 'L' + (sx - 4) + ' ' + y + 'Z', fill: '#E8C86A', opacity: 0.55 }, icons);
+    }
+  });
+  // estrelas (semente fixa: sempre o mesmo desenho)
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var stars = document.getElementById('stars');
+  for (var i = 0; i < 140; i++) {
+    var x = VB.x + rnd() * VB.w, y = VB.y + rnd() * VB.h, r = rnd() * rnd() * 1.8 + 0.3;
+    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), opacity: (0.25 + rnd() * 0.6).toFixed(2) }, stars);
+  }
+  [[150, 90], [1460, 120], [260, 560], [1350, 580], [720, 40], [1520, 360], [70, 380]].forEach(function (p, i) {
+    var s = 7 + (i % 3) * 3, g = el('g', { opacity: 0.8 }, stars);
+    el('path', { d: 'M' + p[0] + ' ' + (p[1] - s) + 'Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + s) + ' ' + p[1] + 'Q' + p[0] + ' ' + p[1] + ' ' + p[0] + ' ' + (p[1] + s) +
+      'Q' + p[0] + ' ' + p[1] + ' ' + (p[0] - s) + ' ' + p[1] + 'Q' + p[0] + ' ' + p[1] + ' ' + p[0] + ' ' + (p[1] - s) + 'Z' }, g);
+  });
+</script>
+</body>
+</html>

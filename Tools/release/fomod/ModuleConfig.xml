@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Unraveling Magic</moduleName>
+	<requiredInstallFiles>
+		<file source="UnravelingMagic.esp" destination="UnravelingMagic.esp" />
+		<folder source="Interface" destination="Interface" />
+		<folder source="Scripts" destination="Scripts" />
+		<folder source="SKSE" destination="SKSE" />
+	</requiredInstallFiles>
+	<installSteps order="Explicit">
+		<installStep name="Compatibility patches">
+			<optionalFileGroups order="Explicit">
+				<group name="Spell mods" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Apocalypse - Magic of Skyrim">
+							<description>Adds 147 Apocalypse spells to Unraveling Magic (PLANE tag: APOCALYPTIC). Requires Apocalypse - Magic of Skyrim. No plugin (.esp) is added.</description>
+							<files>
+								<folder source="Optional\Apocalypse Patch" destination="" priority="0" />
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="Optional" />
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="Apocalypse - Magic of Skyrim.esp" state="Active" />
+											</dependencies>
+											<type name="Recommended" />
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Mysticism - A Magic Overhaul">
+							<description>Adds 129 new Mysticism spells to Unraveling Magic (PLANE tag: MYSTIC). Requires Mysticism - A Magic Overhaul (MysticismMagic.esp). No plugin (.esp) is added.</description>
+							<files>
+								<folder source="Optional\Mysticism Patch" destination="" priority="0" />
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="Optional" />
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="MysticismMagic.esp" state="Active" />
+											</dependencies>
+											<type name="Recommended" />
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+</config>
