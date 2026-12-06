@@ -1,4 +1,4 @@
-# Unraveling Magic 0.1.3
+# Unraveling Magic 0.1.4
 
 A magical research mod for Skyrim Special Edition / Anniversary Edition. It adds its own menu with four tabs:
 
@@ -253,6 +253,10 @@ File: `SKSE\Plugins\StorageUtilData\UnravelingMagic\Config.json`. In MO2, right-
 
 ## 10. Changes
 
+**0.1.4**
+- Abstraction list: when an ingredient runs out, the selection moves to the next one (or the previous one, if it was the last) instead of going back to the top.
+- An ingredient card no longer shows "UNDEFINED" for an essence; the ingredient lines are rebuilt after each save is loaded.
+
 **0.1.3**
 - MCM page (needs SkyUI): change the key that opens the menu.
 - The source code moved to GitHub: https://github.com/magnusgabriel13/UnravelingMagic
@@ -266,7 +270,7 @@ File: `SKSE\Plugins\StorageUtilData\UnravelingMagic\Config.json`. In MO2, right-
 
 ---
 
-## 11. Known issues (0.1.3)
+## 11. Known issues (0.1.4)
 
 - Outside the College and the merchants, the Research Journal and the Alembic do not appear in loot.
 - The menu only opens with the hotkey.

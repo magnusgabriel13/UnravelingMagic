@@ -28,6 +28,12 @@ EndEvent
 
 Event OnPlayerLoadGame()
 	Setup()
+	; as linhas de ingrediente pré-montadas ficam no save: refaz na próxima abertura do menu,
+	; para nunca mostrar linhas de outra versão do mod
+	UM_Alchemy alch = Game.GetFormFromFile(FID_MainQuest, PluginName) as UM_Alchemy
+	if alch
+		alch.InvalidateIngCache()
+	endif
 	; chances de loot do Config.json (não ficam no save) e papel/tinta dos vendedores (ESP novo)
 	UM_Magic mag = Game.GetFormFromFile(FID_MainQuest, PluginName) as UM_Magic
 	if mag

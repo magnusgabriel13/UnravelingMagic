@@ -771,7 +771,7 @@ class UMMenu extends UMMenuBase
 	{
 		for (var k:Number = 0; k < 4; k++) {
 			var isOn:Boolean = known(ing, k);
-			UMDraw.pip(c, x + k * 11, y, isOn, isOn ? ess[ing.ess[k]].color : 0);
+			UMDraw.pip(c, x + k * 11, y, isOn, isOn ? essOf(ing, k).color : 0);
 		}
 	}
 

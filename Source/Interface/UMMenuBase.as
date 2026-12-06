@@ -94,12 +94,22 @@ class UMMenuBase
 		return out;
 	}
 
+	// Posição do item selecionado na lista. Quando ele some (abstraído até acabar), a seleção vai
+	// para o item que ficou no mesmo lugar (o seguinte) ou, se era o último, para o anterior.
+	var selAbsPos:Number = 0;
 	function absSelected(items:Array):Object
 	{
-		for (var i:Number = 0; i < items.length; i++) if (items[i].name == selAbs) return items[i];
+		for (var i:Number = 0; i < items.length; i++) {
+			if (items[i].name == selAbs) {
+				selAbsPos = i;
+				return items[i];
+			}
+		}
 		if (items.length > 0) {
-			selAbs = items[0].name;
-			return items[0];
+			var p:Number = Math.max(0, Math.min(items.length - 1, selAbsPos));
+			selAbsPos = p;
+			selAbs = items[p].name;
+			return items[p];
 		}
 		return null;
 	}
@@ -181,7 +191,7 @@ class UMMenuBase
 		for (var k:Number = 0; k < 4; k++) {
 			var cx:Number = x + k * (cw + gap);
 			var isOn:Boolean = known(ing, k);
-			var e:Object = ess[ing.ess[k]];
+			var e:Object = essOf(ing, k);
 			var hl:Boolean = ((flash >> k) & 1) == 1;
 			UMDraw.rect(c, cx, y, cw, ch, hl ? UMDraw.C_ACCENT : 0x000000, hl ? 16 : 25);
 			UMDraw.frame(c, cx, y, cw, ch, hl ? UMDraw.C_ACCENT : UMDraw.C_LINE, hl ? 90 : 22, false);
@@ -193,6 +203,22 @@ class UMMenuBase
 					UMDraw.FONT, "center", 1.5);
 			}
 		}
+	}
+
+	// Essência do slot k de um ingrediente. Se o índice não existir na lista do menu, mostra "?"
+	// (em vez de "UNDEFINED") e anota no log do SKSE uma vez por ingrediente/slot, para diagnóstico.
+	var badEss:Object;
+	function essOf(ing:Object, k:Number):Object
+	{
+		var e:Object = ess[ing.ess[k]];
+		if (e != undefined) return e;
+		if (badEss == undefined) badEss = {};
+		var key:String = ing.idx + "|" + k;
+		if (badEss[key] == undefined) {
+			badEss[key] = true;
+			log("missing essence: ingredient " + ing.idx + " '" + ing.name + "' slot " + k + ", ess=" + ing.ess.join(",") + ", disc=" + ing.disc + ", essences in menu=" + ess.length);
+		}
+		return {name: "?", count: 0, tags: [], color: UMDraw.C_MUTED};
 	}
 
 	function drawLog(c:MovieClip, x:Number, y:Number, w:Number):Void
@@ -324,7 +350,7 @@ class UMMenuBase
 		}
 		UMDraw.text(c, "kh", x, y, w, 16, "KNOWLEDGE PER ESSENCE", 11, UMDraw.C_FAINT, UMDraw.FONT, "left", 2);
 		for (var k:Number = 0; k < 4; k++) {
-			var e:Object = ess[g.ess[k]];
+			var e:Object = essOf(g, k);
 			var line:String = known(g, k)
 				? UMDraw.colored(String(e.name).toUpperCase() + ":", e.color) + " " + e.tags.join(" · ")
 				: UMDraw.colored("UNKNOWN:", UMDraw.C_FAINT) + " · · ·";
@@ -551,6 +577,7 @@ class UMMenuBase
 
 	// implementados no UMMenu
 	function act(msg:String):Void { }
+	function log(msg:String):Void { }
 	function render():Void { }
 	function knowOf(tag:String):Object { return null; }
 	function togglePerk(tag:String, lvl:Number, turnOn:Boolean, pair:Boolean):Void { }
