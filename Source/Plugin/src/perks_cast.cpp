@@ -36,6 +36,8 @@ namespace Perks
 			std::unordered_set<std::string> tags;
 		};
 		std::unordered_map<std::string, SpellInfo> g_spells;  // nome em minúsculas
+		// 0.1.5: pelo FormID (colunas 5 e 6 do Spells.json), que não muda com a tradução do jogo
+		std::unordered_map<RE::FormID, SpellInfo> g_spellsById;
 
 		std::string Lower(std::string s)
 		{
@@ -90,9 +92,38 @@ namespace Perks
 						info.tags.insert(v);
 					}
 				}
+				if (p.size() >= 6 && !p[4].empty() && !p[5].empty()) {
+					auto dh = RE::TESDataHandler::GetSingleton();
+					RE::FormID local = 0;
+					try {
+						local = static_cast<RE::FormID>(std::stoul(p[4]));
+					} catch (...) {
+						local = 0;
+					}
+					if (dh && local && dh->LookupModByName(p[5])) {
+						if (auto sp = dh->LookupForm<RE::SpellItem>(local, p[5])) {
+							g_spellsById[sp->GetFormID()] = info;
+						}
+					}
+				}
 				g_spells[Lower(p[0])] = std::move(info);
 			}
-			SKSE::log::info("perks: {} magias com tags (Spells.json)", g_spells.size());
+			SKSE::log::info("perks: {} magias com tags (Spells.json), {} pelo FormID", g_spells.size(), g_spellsById.size());
+		}
+
+		// Tags da magia: pelo FormID; se não houver, pelo nome (magias de patches e jogos em inglês).
+		const SpellInfo* FindSpell(const RE::MagicItem* a_spell)
+		{
+			if (!a_spell) {
+				return nullptr;
+			}
+			if (auto it = g_spellsById.find(a_spell->GetFormID()); it != g_spellsById.end()) {
+				return &it->second;
+			}
+			if (auto it = g_spells.find(Lower(a_spell->GetName())); it != g_spells.end()) {
+				return &it->second;
+			}
+			return nullptr;
 		}
 
 		bool IsCloak(const RE::MagicItem* a_spell)
@@ -112,8 +143,8 @@ namespace Perks
 				return false;
 			}
 			const std::string tag = a_tag;
-			if (auto it = g_spells.find(Lower(a_spell->GetName())); it != g_spells.end()) {
-				return it->second.tags.contains(tag);
+			if (auto info = FindSpell(a_spell)) {
+				return info->tags.contains(tag);
 			}
 			using CT = RE::MagicSystem::CastingType;
 			using DL = RE::MagicSystem::Delivery;
@@ -128,8 +159,8 @@ namespace Perks
 
 		std::string Diff(const RE::MagicItem* a_spell)
 		{
-			if (auto it = g_spells.find(Lower(a_spell->GetName())); it != g_spells.end()) {
-				return it->second.diff;
+			if (auto info = FindSpell(a_spell)) {
+				return info->diff;
 			}
 			// fora da lista: nível mínimo do efeito mais caro
 			auto e = const_cast<RE::MagicItem*>(a_spell)->GetCostliestEffectItem();
@@ -165,8 +196,8 @@ namespace Perks
 		{
 			std::vector<std::string> v;
 			const char*              src = "engine, fora do Spells.json";
-			if (auto it = g_spells.find(Lower(a_spell->GetName())); it != g_spells.end()) {
-				v.assign(it->second.tags.begin(), it->second.tags.end());
+			if (auto info = FindSpell(a_spell)) {
+				v.assign(info->tags.begin(), info->tags.end());
 				src = "Spells.json";
 			} else {
 				for (auto t : { "FIRING", "CHANNELED", "SELF", "AIMED", "STATIONARY", "CLOAK" }) {

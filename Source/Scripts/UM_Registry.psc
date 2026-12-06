@@ -27,6 +27,11 @@ int _dirtyN = 0
 bool _dirtyAll = false
 int _count
 
+; ---- forms extras do mesmo ingrediente (ex.: Nightshade do Skyrim.esm e do CC): form -> índice
+Form[] _altForms
+int[] _altIdx
+int _altN = 0
+
 ; ---- tags de cada essência já separadas (para o knowledge sem dividir texto a cada ação)
 string[] _tagFlat
 int[] _tagStart
@@ -80,6 +85,7 @@ EndFunction
 Function AttachTo(UM_Alchemy alch)
 	if alch
 		alch.AttachRegistry(_names, _forms, _ess, _masks, _ingPrefix, _ingMask, _essNames, _essTags, _tagFlat, _tagStart, _tagCount, _count, _essCount)
+		alch.AttachAltForms(_altForms, _altIdx, _altN)
 	endif
 EndFunction
 
@@ -184,26 +190,52 @@ Function LoadIngredients()
 	endwhile
 EndFunction
 
-; IngredientForms.json (gerado pelo script do xEdit) -> stringList "forms": "Nome|Plugin|0xID"
+; IngredientForms.json -> stringList "forms": "Nome|Plugin|0xID" (pode repetir o nome: um form por linha).
+; 0.1.5: o mod traz os IDs dos ingredientes do jogo base, DLCs e Creation Club. Assim o ingrediente é
+; reconhecido pelo form, não pelo nome (o nome muda com a tradução do jogo ou com mods de organizar inventário).
 Function MergeFormsFile()
 	int n = JsonUtil.StringListCount(FormsFile, "forms")
+	_altForms = Utility.CreateFormArray(n + 1, None)
+	_altIdx = Utility.CreateIntArray(n + 1, -1)
+	_altN = 0
 	int i = 0
 	while i < n
 		string[] p = PapyrusUtil.StringSplit(JsonUtil.StringListGet(FormsFile, "forms", i), "|")
 		if p.Length >= 3
 			int idx = FindByName(p[0])
-			if idx >= 0 && !_forms[idx]
-				_forms[idx] = ResolveForm(p[1], p[2])
+			if idx >= 0
+				Form f = ResolveForm(p[1], p[2])
+				if f
+					if !_forms[idx]
+						_forms[idx] = f
+					elseif _forms[idx] != f && _forms.Find(f) < 0 && _altForms.Find(f) < 0
+						_altForms[_altN] = f
+						_altIdx[_altN] = idx
+						_altN += 1
+					endif
+				endif
 			endif
 		endif
 		i += 1
 	endwhile
 EndFunction
 
+; Índice de um form que é um segundo form de um ingrediente registrado (ou -1).
+int Function AltIndex(Form f)
+	if _altN <= 0 || !f
+		return -1
+	endif
+	int a = _altForms.Find(f)
+	if a >= 0 && a < _altN
+		return _altIdx[a]
+	endif
+	return -1
+EndFunction
+
 Form Function ResolveForm(string plugin, string hexId)
 	plugin = UM_Util.Trim(plugin)
 	int id = UM_Util.HexToInt(hexId)
-	if plugin == "" || id <= 0
+	if plugin == "" || id <= 0 || !Game.IsPluginInstalled(plugin)
 		return None
 	endif
 	return Game.GetFormFromFile(id, plugin)
@@ -317,6 +349,10 @@ int Function FindIndex(Form f)
 	endif
 	int i = _forms.Find(f)
 	if i >= 0 && i < _count
+		return i
+	endif
+	i = AltIndex(f)
+	if i >= 0
 		return i
 	endif
 	i = FindByName(f.GetName())
@@ -657,6 +693,9 @@ Function FindIndexBatch(Form[] forms, int count, int[] outReg, string[] outNames
 	while i < count
 		Form f = forms[i]
 		int j = _forms.Find(f)
+		if j < 0 || j >= _count
+			j = AltIndex(f)
+		endif
 		if j >= 0 && j < _count
 			outReg[i] = j
 			outNames[i] = _names[j]

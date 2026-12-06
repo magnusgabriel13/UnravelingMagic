@@ -149,6 +149,32 @@ EndFunction
 ; Ligações
 ; =====================================================================
 
+; Segundo form de um ingrediente registrado (o mesmo ingrediente em dois plugins): form -> índice.
+Form[] _rAltF
+int[] _rAltI
+int _rAltN = 0
+
+Function AttachAltForms(Form[] f, int[] idx, int n)
+	_rAltF = f
+	_rAltI = idx
+	_rAltN = n
+EndFunction
+
+; Índice no registro de um form do jogo (form principal ou segundo form), sem chamar o jogo. -1 se não for registrado.
+int Function RegIndexOf(Form f)
+	int j = _rForms.Find(f)
+	if j >= 0 && j < _rCount
+		return j
+	endif
+	if _rAltN > 0
+		int a = _rAltF.Find(f)
+		if a >= 0 && a < _rAltN
+			return _rAltI[a]
+		endif
+	endif
+	return -1
+EndFunction
+
 Function AttachRegistry(string[] names, Form[] forms, int[] ess, int[] masks, string[] prefix, int[] discMask, string[] essNames, string[] essTags, string[] tagFlat, int[] tagStart, int[] tagCount, int count, int essCount)
 	_rNames = names
 	_rForms = forms
@@ -530,7 +556,16 @@ Function PrepareKnowledge()
 	if rc
 		nm = rc.GetName()
 	endif
-	if nm == "High Elf" || nm == "Wood Elf" || nm == "Dark Elf" || nm == "Breton" || nm == "Altmer" || nm == "Bosmer" || nm == "Dunmer"
+	; 0.1.5: as raças do jogo base pelo FormID (o nome muda com a tradução); o nome fica para raças de outros mods
+	int rid = 0
+	if rc && Math.RightShift(rc.GetFormID(), 24) == 0
+		rid = rc.GetFormID()
+	endif
+	if rid == 0x013743 || rid == 0x013749 || rid == 0x013742 || rid == 0x013741 || rid == 0x088840 || rid == 0x088884 || rid == 0x08883D || rid == 0x08883C
+		start = 20 ; High Elf, Wood Elf, Dark Elf, Breton (e as versões vampiro)
+	elseif rid == 0x013746 || rid == 0x013744 || rid == 0x013748 || rid == 0x013747 || rid == 0x013745 || rid == 0x013740 || rid == 0x088794 || rid == 0x088844 || rid == 0x088846 || rid == 0x0A82B9 || rid == 0x088845 || rid == 0x08883A
+		start = 10 ; Nord, Imperial, Redguard, Orc, Khajiit, Argonian (e as versões vampiro)
+	elseif nm == "High Elf" || nm == "Wood Elf" || nm == "Dark Elf" || nm == "Breton" || nm == "Altmer" || nm == "Bosmer" || nm == "Dunmer"
 		start = 20
 	elseif nm == "Nord" || nm == "Imperial" || nm == "Redguard" || nm == "Orc" || nm == "Khajiit" || nm == "Argonian"
 		start = 10
@@ -858,8 +893,8 @@ Function ResolveInvNames()
 	int v = 0
 	while v < _invCount
 		Form f = _invForms[v]
-		int j = _rForms.Find(f)
-		if j >= 0 && j < _rCount
+		int j = RegIndexOf(f)
+		if j >= 0
 			_invReg[v] = j
 			_invNames[v] = _rNames[j]
 		else
@@ -923,14 +958,16 @@ Function CacheAddIngredient(Form f, int delta, string knownName = "", int knownR
 		endif
 		i = _invCount
 		_invForms[i] = f
-		if knownName != ""
-			_invNames[i] = knownName
-		else
-			_invNames[i] = f.GetName()
-		endif
 		_invReg[i] = knownReg
 		if knownReg <= -2
-			_invReg[i] = _rForms.Find(f)
+			_invReg[i] = RegIndexOf(f)
+		endif
+		if knownName != ""
+			_invNames[i] = knownName
+		elseif _invReg[i] >= 0
+			_invNames[i] = _rNames[_invReg[i]]
+		else
+			_invNames[i] = f.GetName()
 		endif
 		_invCounts[i] = 0
 		_invCount += 1
@@ -1117,11 +1154,12 @@ Function Abstract(Form ing, int qty)
 		ingName = _invNames[ci]
 	else
 		have = PlayerRef.GetItemCount(ing)
-		idx = _rForms.Find(ing)
-		if idx >= _rCount
-			idx = -1
+		idx = RegIndexOf(ing)
+		if idx >= 0
+			ingName = _rNames[idx]
+		else
+			ingName = ing.GetName()
 		endif
-		ingName = ing.GetName()
 	endif
 	if qty > have
 		qty = have

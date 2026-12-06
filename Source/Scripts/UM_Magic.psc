@@ -262,11 +262,38 @@ Function LoadSpells()
 	endwhile
 	_baseSpN = _spN
 	LoadPatches()
+	LoadScrollMap()
+EndFunction
+
+; 0.1.5: "scrollSpells" no Spells.json: "Plugin|0xIDdoScroll|Nome da magia". O scroll é ligado à magia pelo form,
+; não pelo nome "Scroll of X" (que muda com a tradução do jogo).
+Form[] _scrMapF
+int[] _scrMapSp
+int _scrMapN = 0
+Function LoadScrollMap()
+	int n = JsonUtil.StringListCount(SpellsFile, "scrollSpells")
+	_scrMapF = Utility.CreateFormArray(n + 1, None)
+	_scrMapSp = Utility.CreateIntArray(n + 1, -1)
+	_scrMapN = 0
+	int i = 0
+	while i < n
+		string[] p = PapyrusUtil.StringSplit(JsonUtil.StringListGet(SpellsFile, "scrollSpells", i), "|")
+		if p.Length >= 3 && Game.IsPluginInstalled(p[0])
+			int sp = _spName.Find(p[2])
+			Form f = Game.GetFormFromFile(UM_Util.HexToInt(p[1]), p[0])
+			if f && sp >= 0 && sp < _spN
+				_scrMapF[_scrMapN] = f
+				_scrMapSp[_scrMapN] = sp
+				_scrMapN += 1
+			endif
+		endif
+		i += 1
+	endwhile
 EndFunction
 
 ; Assinatura barata das fontes de magias: nº do Spells.json + cada patch (arquivo, nº de magias, plugin instalado).
 string Function SpellSourcesSig()
-	string sig = "v2:" + JsonUtil.StringListCount(SpellsFile, "spells")
+	string sig = "v3:" + JsonUtil.StringListCount(SpellsFile, "spells") ; v3 (0.1.5): FormID nas linhas do Spells.json
 	string[] files = JsonUtil.JsonInFolder(PatchFolder)
 	int f = 0
 	while f < files.Length
@@ -365,11 +392,13 @@ int Function AddSpellLine(string line, string plugin)
 	endwhile
 	_spTags[s] = tags
 	_spTagN[s] = tn
-	if plugin != "" && p.Length >= 5
-		string owner = plugin
-		if p.Length >= 6 && p[5] != ""
-			owner = p[5] ; magia restaurada que mora no Skyrim.esm/DLC
-		endif
+	; FormID (decimal) + plugin dono. Nos patches o dono padrão é o plugin do patch. No Spells.json (0.1.5) cada linha
+	; traz os dois: a magia é achada pelo form, não pelo nome (o nome muda com a tradução do jogo).
+	string owner = plugin
+	if p.Length >= 6 && p[5] != ""
+		owner = p[5] ; magia restaurada que mora no Skyrim.esm/DLC
+	endif
+	if owner != "" && p.Length >= 5 && (p[4] as int) > 0 && Game.IsPluginInstalled(owner)
 		_spForm[s] = Game.GetFormFromFile(p[4] as int, owner) as Spell
 	endif
 	_spN += 1
@@ -391,7 +420,7 @@ Function ResolveForms()
 				else
 					idx = _spName.Find(f.GetName())
 				endif
-				if idx >= 0 && idx < _baseSpN
+				if idx >= 0 && idx < _baseSpN && !_spForm[idx]
 					_spForm[idx] = f
 				endif
 			endif
@@ -905,13 +934,13 @@ bool Function IsMagicItem(Form f)
 EndFunction
 
 int Function ScrollIndex(Form f)
-	if _scF.Length < 256 || _scVer != 3
+	if _scF.Length < 256 || _scVer != 4 ; 4 (0.1.5): tabela scrollSpells pelo form
 		_scF = Utility.CreateFormArray(256, None)
 		_scName = Utility.CreateStringArray(256, "")
 		_scGold = Utility.CreateIntArray(256, 0)
 		_scSpell = Utility.CreateIntArray(256, -1)
 		_scN = 0
-		_scVer = 3
+		_scVer = 4
 	endif
 	int i = _scF.Find(f)
 	if i >= 0 && i < _scN
@@ -925,13 +954,19 @@ int Function ScrollIndex(Form f)
 	_scF[i] = f
 	_scName[i] = nm
 	_scGold[i] = f.GetGoldValue()
-	_scSpell[i] = SpellForScroll(nm)
+	_scSpell[i] = SpellForScroll(nm, f)
 	_scN += 1
 	return i
 EndFunction
 
-; "Scroll of Ice Spike" -> Ice Spike
-int Function SpellForScroll(string nm)
+; "Scroll of Ice Spike" -> Ice Spike. Com o form do scroll, primeiro a tabela "scrollSpells" (vale em qualquer idioma).
+int Function SpellForScroll(string nm, Form f = None)
+	if f && _scrMapN > 0
+		int m = _scrMapF.Find(f)
+		if m >= 0 && m < _scrMapN
+			return _scrMapSp[m]
+		endif
+	endif
 	int idx = _spName.Find(nm)
 	if idx >= 0 && idx < _spN
 		return idx
